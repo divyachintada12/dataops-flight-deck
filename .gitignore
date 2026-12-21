@@ -1,0 +1,33 @@
+# Environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+index/
+index_ml/
+.hf/
+.cache/
+.dist/
+build/
+# Private credentials and local settings
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.streamlit/secrets.*
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+secrets.json
+# Personal submission assets
+docs/DataOps_Flight_Deck_Week_2.docx
+docs/SUBMISSION_DOCUMENT.md
+*.mov
+*.mp4
+*.zip

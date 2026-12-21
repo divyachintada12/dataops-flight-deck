@@ -1,0 +1,626 @@
+{
+  "questions_file": "evaluation_questions.json",
+  "answerable_cases": 10,
+  "runs": [
+    {
+      "mode": "dense",
+      "embedding_backend": "lsa",
+      "cross_encoder": false,
+      "recall_at_1": 0.75,
+      "recall_at_3": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.30000000000000004,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 1.0,
+      "retrieval_ms": 1.0215455993602518,
+      "cases": [
+        {
+          "id": "D01",
+          "gold": [
+            "hr_pto.md"
+          ],
+          "ranked_docs": [
+            "hr_pto.md",
+            "it_devices.md",
+            "cloud_costs.md"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 2.143165998859331
+        },
+        {
+          "id": "D02",
+          "gold": [
+            "it_passwords.md"
+          ],
+          "ranked_docs": [
+            "it_passwords.md",
+            "reference_databricks_billing.md",
+            "remote_work.md"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 0.5953340005362406
+        },
+        {
+          "id": "D03",
+          "gold": [
+            "expenses_general.md"
+          ],
+          "ranked_docs": [
+            "expenses_general.md",
+            "hr_pto.md",
+            "data_freshness.md"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 0.5846249987371266
+        },
+        {
+          "id": "D04",
+          "gold": [
+            "schema_change.md"
+          ],
+          "ranked_docs": [
+            "schema_change.md",
+            "hr_parental_leave.md",
+            "it_vpn.md",
+            "incident_management.md"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 0.6128750028437935
+        },
+        {
+          "id": "D05",
+          "gold": [
+            "data_freshness.md"
+          ],
+          "ranked_docs": [
+            "data_freshness.md",
+            "incident_management.md",
+            "stakeholder_comms.md"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 0.5234159980318509
+        },
+        {
+          "id": "M01",
+          "gold": [
+            "data_freshness.md",
+            "incident_management.md"
+          ],
+          "ranked_docs": [
+            "data_freshness.md",
+            "incident_management.md",
+            "stakeholder_comms.md",
+            "it_vpn.md"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 1.0508330014999956
+        },
+        {
+          "id": "M02",
+          "gold": [
+            "airflow_runbook.md",
+            "incident_management.md"
+          ],
+          "ranked_docs": [
+            "airflow_runbook.md",
+            "incident_management.md",
+            "reference_airflow_troubleshooting.md",
+            "stakeholder_comms.md",
+            "it_vpn.md"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 1.0845409997273237
+        },
+        {
+          "id": "M03",
+          "gold": [
+            "cloud_costs.md",
+            "data_access.md"
+          ],
+          "ranked_docs": [
+            "cloud_costs.md",
+            "data_access.md",
+            "reference_databricks_billing.md",
+            "onboarding.md",
+            "expenses_general.md"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 1.1416249981266446
+        },
+        {
+          "id": "M04",
+          "gold": [
+            "hr_parental_leave.md",
+            "remote_work.md"
+          ],
+          "ranked_docs": [
+            "hr_parental_leave.md",
+            "remote_work.md",
+            "expenses_general.md",
+            "it_vpn.md",
+            "reference_airflow_troubleshooting.md"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 1.3470829944708385
+        },
+        {
+          "id": "M05",
+          "gold": [
+            "stakeholder_comms.md",
+            "airflow_runbook.md"
+          ],
+          "ranked_docs": [
+            "stakeholder_comms.md",
+            "airflow_runbook.md",
+            "reference_airflow_troubleshooting.md",
+            "incident_management.md",
+            "cloud_costs.md"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 1.131958000769373
+        }
+      ]
+    },
+    {
+      "mode": "bm25",
+      "embedding_backend": "lsa",
+      "cross_encoder": false,
+      "recall_at_1": 0.75,
+      "recall_at_3": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.30000000000000004,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 1.0,
+      "retrieval_ms": 0.8441376005066559,
+      "cases": [
+        {
+          "id": "D01",
+          "gold": [
+            "hr_pto.md"
+          ],
+          "ranked_docs": [
+            "hr_pto.md"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 0.5932089989073575
+        },
+        {
+          "id": "D02",
+          "gold": [
+            "it_passwords.md"
+          ],
+          "ranked_docs": [
+            "it_passwords.md"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 0.5173329991521314
+        },
+        {
+          "id": "D03",
+          "gold": [
+            "expenses_general.md"
+          ],
+          "ranked_docs": [
+            "expenses_general.md",
+            "hr_pto.md",
+            "data_freshness.md"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 0.6191670036059804
+        },
+        {
+          "id": "D04",
+          "gold": [
+            "schema_change.md"
+          ],
+          "ranked_docs": [
+            "schema_change.md",
+            "hr_parental_leave.md",
+            "it_vpn.md",
+            "incident_management.md"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 0.7055419991957024
+        },
+        {
+          "id": "D05",
+          "gold": [
+            "data_freshness.md"
+          ],
+          "ranked_docs": [
+            "data_freshness.md",
+            "incident_management.md",
+            "stakeholder_comms.md"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 0.559667001652997
+        },
+        {
+          "id": "M01",
+          "gold": [
+            "data_freshness.md",
+            "incident_management.md"
+          ],
+          "ranked_docs": [
+            "data_freshness.md",
+            "incident_management.md",
+            "stakeholder_comms.md"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 1.0908330004895106
+        },
+        {
+          "id": "M02",
+          "gold": [
+            "airflow_runbook.md",
+            "incident_management.md"
+          ],
+          "ranked_docs": [
+            "airflow_runbook.md",
+            "incident_management.md",
+            "reference_airflow_troubleshooting.md",
+            "stakeholder_comms.md"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 1.1296250013401732
+        },
+        {
+          "id": "M03",
+          "gold": [
+            "cloud_costs.md",
+            "data_access.md"
+          ],
+          "ranked_docs": [
+            "cloud_costs.md",
+            "data_access.md",
+            "reference_databricks_billing.md",
+            "airflow_runbook.md",
+            "onboarding.md"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 1.0837919980986044
+        },
+        {
+          "id": "M04",
+          "gold": [
+            "hr_parental_leave.md",
+            "remote_work.md"
+          ],
+          "ranked_docs": [
+            "hr_parental_leave.md",
+            "remote_work.md",
+            "expenses_general.md",
+            "it_vpn.md",
+            "it_devices.md"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 1.0943750021397136
+        },
+        {
+          "id": "M05",
+          "gold": [
+            "stakeholder_comms.md",
+            "airflow_runbook.md"
+          ],
+          "ranked_docs": [
+            "stakeholder_comms.md",
+            "airflow_runbook.md",
+            "reference_airflow_troubleshooting.md",
+            "incident_management.md"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 1.0478330004843883
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "embedding_backend": "lsa",
+      "cross_encoder": false,
+      "recall_at_1": 0.75,
+      "recall_at_3": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.30000000000000004,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 1.0,
+      "retrieval_ms": 0.8317333005834371,
+      "cases": [
+        {
+          "id": "D01",
+          "gold": [
+            "hr_pto.md"
+          ],
+          "ranked_docs": [
+            "hr_pto.md",
+            "it_devices.md",
+            "cloud_costs.md"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 0.6543749987031333
+        },
+        {
+          "id": "D02",
+          "gold": [
+            "it_passwords.md"
+          ],
+          "ranked_docs": [
+            "it_passwords.md",
+            "reference_databricks_billing.md",
+            "remote_work.md"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 0.5555419993470423
+        },
+        {
+          "id": "D03",
+          "gold": [
+            "expenses_general.md"
+          ],
+          "ranked_docs": [
+            "expenses_general.md",
+            "hr_pto.md",
+            "data_freshness.md"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 0.5418750006356277
+        },
+        {
+          "id": "D04",
+          "gold": [
+            "schema_change.md"
+          ],
+          "ranked_docs": [
+            "schema_change.md",
+            "hr_parental_leave.md",
+            "it_vpn.md",
+            "incident_management.md"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 0.5665420030709356
+        },
+        {
+          "id": "D05",
+          "gold": [
+            "data_freshness.md"
+          ],
+          "ranked_docs": [
+            "data_freshness.md",
+            "incident_management.md",
+            "stakeholder_comms.md"
+          ],
+          "recall_at_1": 1.0,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 0.52391599456314
+        },
+        {
+          "id": "M01",
+          "gold": [
+            "data_freshness.md",
+            "incident_management.md"
+          ],
+          "ranked_docs": [
+            "data_freshness.md",
+            "incident_management.md",
+            "stakeholder_comms.md",
+            "it_vpn.md"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 1.0750000001280569
+        },
+        {
+          "id": "M02",
+          "gold": [
+            "airflow_runbook.md",
+            "incident_management.md"
+          ],
+          "ranked_docs": [
+            "airflow_runbook.md",
+            "incident_management.md",
+            "reference_airflow_troubleshooting.md",
+            "stakeholder_comms.md",
+            "it_vpn.md"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 1.0665000008884817
+        },
+        {
+          "id": "M03",
+          "gold": [
+            "cloud_costs.md",
+            "data_access.md"
+          ],
+          "ranked_docs": [
+            "cloud_costs.md",
+            "data_access.md",
+            "reference_databricks_billing.md",
+            "airflow_runbook.md",
+            "expenses_general.md"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 1.1128749974886887
+        },
+        {
+          "id": "M04",
+          "gold": [
+            "hr_parental_leave.md",
+            "remote_work.md"
+          ],
+          "ranked_docs": [
+            "hr_parental_leave.md",
+            "remote_work.md",
+            "expenses_general.md",
+            "it_vpn.md",
+            "reference_airflow_troubleshooting.md"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 1.1199580039829016
+        },
+        {
+          "id": "M05",
+          "gold": [
+            "stakeholder_comms.md",
+            "airflow_runbook.md"
+          ],
+          "ranked_docs": [
+            "stakeholder_comms.md",
+            "airflow_runbook.md",
+            "reference_airflow_troubleshooting.md",
+            "incident_management.md",
+            "cloud_costs.md"
+          ],
+          "recall_at_1": 0.5,
+          "recall_at_3": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0,
+          "retrieval_ms": 1.1007500070263632
+        }
+      ]
+    }
+  ]
+}

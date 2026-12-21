@@ -1,0 +1,13 @@
+[
+  {"id": "C01", "category": "direct", "question": "Where should I look if an Airflow job is running late?", "sources": ["airflow_runbook.md"], "facts": ["task logs", "upstream dependency status"]},
+  {"id": "C02", "category": "direct", "question": "Can I roll over PTO to next year?", "sources": ["hr_pto.md"], "facts": ["5 unused PTO days", "March 31"]},
+  {"id": "C03", "category": "direct", "question": "Can I share VPN credentials?", "sources": ["it_vpn.md"], "facts": ["Do not share VPN credentials"]},
+  {"id": "C04", "category": "unanswerable", "question": "What is the Databricks daily cost anomaly threshold for our European staging workspace?", "sources": [], "facts": []},
+  {"id": "C05", "category": "unanswerable", "question": "What is the name of the pipeline owner for customer_events?", "sources": [], "facts": []},
+  {"id": "C06", "category": "unanswerable", "question": "What is the PTO carryover limit in 2030?", "sources": [], "facts": []},
+  {"id": "C07", "category": "unanswerable", "question": "What is the approval process?", "sources": [], "facts": []},
+  {"id": "C08", "category": "unanswerable", "question": "Who should I notify?", "sources": [], "facts": []},
+  {"id": "C09", "category": "unanswerable", "question": "What is the stakeholder update cadence?", "sources": [], "facts": []},
+  {"id": "C10", "category": "direct", "question": "How do I troubleshoot an Airflow task stuck in the queued state?", "sources": ["reference_airflow_troubleshooting.md"], "facts": ["scheduler logs", "worker capacity"]},
+  {"id": "C11", "category": "direct", "question": "What is the Databricks billable usage system table?", "sources": ["reference_databricks_billing.md"], "facts": ["system.billing.usage"]}
+]

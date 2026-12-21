@@ -1,0 +1,1477 @@
+{
+  "run_utc": "2026-12-20T17:23:06.544409+00:00",
+  "config": {
+    "backend": "lsa",
+    "model": "TF-IDF + truncated SVD",
+    "answer_mode": "extractive",
+    "cross_encoder": false,
+    "min_dense": 0.2,
+    "min_coverage": 1.0,
+    "top_k": 5,
+    "question_file": "challenge_questions.json",
+    "index_load_ms": 13.89558300434146,
+    "document_count": 17,
+    "chunk_count": 47
+  },
+  "summary": {
+    "count": 11,
+    "correct": 11,
+    "accuracy": 1,
+    "recall_at_k": 1.0,
+    "precision_at_k": 0.2,
+    "mrr_at_k": 1.0,
+    "ndcg_at_k": 1.0,
+    "fact_recall": 1.0,
+    "faithfulness_proxy": 1,
+    "refusal_recall": 1,
+    "false_accept_rate": 0,
+    "false_refusal_rate": 0,
+    "retrieval_p50_ms": 0.7675840024603531,
+    "retrieval_p95_ms": 2.0833335001952946,
+    "latency_p50_ms": 1.4054589992156252,
+    "latency_p95_ms": 3.51291650076746
+  },
+  "by_category": {
+    "direct": {
+      "count": 5,
+      "correct": 5,
+      "accuracy": 1,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 1.0,
+      "fact_recall": 1.0,
+      "faithfulness_proxy": 1,
+      "refusal_recall": null,
+      "false_accept_rate": null,
+      "false_refusal_rate": 0,
+      "retrieval_p50_ms": 0.9094579945667647,
+      "retrieval_p95_ms": 2.670725200732704,
+      "latency_p50_ms": 1.506541004346218,
+      "latency_p95_ms": 4.579316201852634
+    },
+    "unanswerable": {
+      "count": 6,
+      "correct": 6,
+      "accuracy": 1,
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "mrr_at_k": null,
+      "ndcg_at_k": null,
+      "fact_recall": null,
+      "faithfulness_proxy": null,
+      "refusal_recall": 1,
+      "false_accept_rate": 0,
+      "false_refusal_rate": null,
+      "retrieval_p50_ms": 0.6939579980098642,
+      "retrieval_p95_ms": 0.9803539996937616,
+      "latency_p50_ms": 1.2988330054213293,
+      "latency_p95_ms": 1.6143962493515573
+    }
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "category": "direct",
+      "question": "Where should I look if an Airflow job is running late?",
+      "sources": [
+        "airflow_runbook.md"
+      ],
+      "facts": [
+        "task logs",
+        "upstream dependency status"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 1.0,
+      "ranked_documents": [
+        "airflow_runbook.md",
+        "reference_airflow_troubleshooting.md",
+        "incident_management.md"
+      ],
+      "answer": "- To investigate a delayed Airflow DAG, check the latest task logs, upstream dependency status and scheduler health before retrying a task. [airflow_runbook.md, line 3]",
+      "refused": false,
+      "reason": "supported_by_cited_excerpts",
+      "expected_refusal": false,
+      "correct": true,
+      "failure": "",
+      "fact_recall": 1.0,
+      "missing_facts": [],
+      "faithfulness_proxy": 1,
+      "citations": [
+        "airflow_runbook.md"
+      ],
+      "top_dense": 0.903957724571228,
+      "top_bm25": 11.778198045869356,
+      "top_rerank": 0.9711873173713684,
+      "retrieval_ms": 3.106167001533322,
+      "latency_ms": 5.341791002138052,
+      "diagnostics": {
+        "question": "Where should I look if an Airflow job is running late?",
+        "answer": "- To investigate a delayed Airflow DAG, check the latest task logs, upstream dependency status and scheduler health before retrying a task. [airflow_runbook.md, line 3]",
+        "refused": false,
+        "reason": "supported_by_cited_excerpts",
+        "evidence": [
+          {
+            "chunk_id": "airflow_runbook:001",
+            "source": "airflow_runbook.md",
+            "title": "Airflow Incident Runbook",
+            "section": "DAG investigation",
+            "line": 3,
+            "quote": "To investigate a delayed Airflow DAG, check the latest task logs, upstream dependency status and scheduler health before retrying a task.",
+            "coverage": 1.0,
+            "score": 0.9884749269485473
+          }
+        ],
+        "retrieved": [
+          [
+            {
+              "chunk_id": "airflow_runbook:001",
+              "source": "airflow_runbook.md",
+              "title": "Airflow Incident Runbook",
+              "section": "DAG investigation",
+              "dense": 0.903957724571228,
+              "bm25": 11.778198045869356,
+              "rrf": 0.03278688524590164,
+              "coverage": 1.0,
+              "rerank": 0.9711873173713684
+            },
+            {
+              "chunk_id": "reference_airflow_troubleshooting:002",
+              "source": "reference_airflow_troubleshooting.md",
+              "title": "Apache Airflow troubleshooting reference",
+              "section": "Running tasks",
+              "dense": 0.4044119715690613,
+              "bm25": 5.56458414366603,
+              "rrf": 0.03225806451612903,
+              "coverage": 0.5,
+              "rerank": 0.5142002548491608
+            },
+            {
+              "chunk_id": "reference_airflow_troubleshooting:001",
+              "source": "reference_airflow_troubleshooting.md",
+              "title": "Apache Airflow troubleshooting reference",
+              "section": "Queued tasks",
+              "dense": 0.392682820558548,
+              "bm25": 5.4468045589216,
+              "rrf": 0.031746031746031744,
+              "coverage": 0.5,
+              "rerank": 0.5071198502776988
+            },
+            {
+              "chunk_id": "airflow_runbook:002",
+              "source": "airflow_runbook.md",
+              "title": "Airflow Incident Runbook",
+              "section": "Retry safety",
+              "dense": 0.27793118357658386,
+              "bm25": 3.4273998330838507,
+              "rrf": 0.03125,
+              "coverage": 0.25,
+              "rerank": 0.33689090758909157
+            },
+            {
+              "chunk_id": "incident_management:001",
+              "source": "incident_management.md",
+              "title": "Incident Management Policy",
+              "section": "Incident severity classification",
+              "dense": 0.19341011345386505,
+              "bm25": 2.6312566705280354,
+              "rrf": 0.03076923076923077,
+              "coverage": 0.25,
+              "rerank": 0.29654931060194833
+            }
+          ]
+        ],
+        "clause_details": [
+          {
+            "clause": "how do I investigate an Airflow DAG is delayed",
+            "candidate_count": 1,
+            "top_dense": 0.903957724571228,
+            "top_coverage": 1.0,
+            "top_rerank": 0.9711873173713684
+          }
+        ],
+        "latency_ms": 5.341791002138052,
+        "retrieval_ms": 3.106167001533322,
+        "backend": "lsa",
+        "answer_mode": "extractive",
+        "workflow": [
+          "resolve",
+          "retrieve",
+          "grade",
+          "retry",
+          "retrieve",
+          "grade",
+          "extractive"
+        ],
+        "resolved_question": "how do I investigate an Airflow DAG is delayed?",
+        "summaries": [],
+        "generation_status": "local"
+      }
+    },
+    {
+      "id": "C02",
+      "category": "direct",
+      "question": "Can I roll over PTO to next year?",
+      "sources": [
+        "hr_pto.md"
+      ],
+      "facts": [
+        "5 unused PTO days",
+        "March 31"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 1.0,
+      "ranked_documents": [
+        "hr_pto.md",
+        "remote_work.md",
+        "stakeholder_comms.md"
+      ],
+      "answer": "- Employees may carry over up to 5 unused PTO days into the next calendar year; carried-over days expire on March 31. [hr_pto.md, line 6]",
+      "refused": false,
+      "reason": "supported_by_cited_excerpts",
+      "expected_refusal": false,
+      "correct": true,
+      "failure": "",
+      "fact_recall": 1.0,
+      "missing_facts": [],
+      "faithfulness_proxy": 1,
+      "citations": [
+        "hr_pto.md"
+      ],
+      "top_dense": 0.888691782951355,
+      "top_bm25": 17.435053336422996,
+      "top_rerank": 0.9666075348854065,
+      "retrieval_ms": 0.8334999947692268,
+      "latency_ms": 1.506541004346218,
+      "diagnostics": {
+        "question": "Can I roll over PTO to next year?",
+        "answer": "- Employees may carry over up to 5 unused PTO days into the next calendar year; carried-over days expire on March 31. [hr_pto.md, line 6]",
+        "refused": false,
+        "reason": "supported_by_cited_excerpts",
+        "evidence": [
+          {
+            "chunk_id": "hr_pto:002",
+            "source": "hr_pto.md",
+            "title": "Paid Time Off (PTO)",
+            "section": "Carryover",
+            "line": 6,
+            "quote": "Employees may carry over up to 5 unused PTO days into the next calendar year; carried-over days expire on March 31.",
+            "coverage": 1.0,
+            "score": 0.9866430139541627
+          }
+        ],
+        "retrieved": [
+          [
+            {
+              "chunk_id": "hr_pto:002",
+              "source": "hr_pto.md",
+              "title": "Paid Time Off (PTO)",
+              "section": "Carryover",
+              "dense": 0.888691782951355,
+              "bm25": 17.435053336422996,
+              "rrf": 0.03278688524590164,
+              "coverage": 1.0,
+              "rerank": 0.9666075348854065
+            },
+            {
+              "chunk_id": "hr_pto:001",
+              "source": "hr_pto.md",
+              "title": "Paid Time Off (PTO)",
+              "section": "Entitlement",
+              "dense": 0.5852421522140503,
+              "bm25": 10.692252325464825,
+              "rrf": 0.03225806451612903,
+              "coverage": 0.6,
+              "rerank": 0.6366121039672143
+            },
+            {
+              "chunk_id": "hr_pto:003",
+              "source": "hr_pto.md",
+              "title": "Paid Time Off (PTO)",
+              "section": "Request procedure",
+              "dense": 0.3358359634876251,
+              "bm25": 4.91372631869002,
+              "rrf": 0.031746031746031744,
+              "coverage": 0.2,
+              "rerank": 0.3339422459447547
+            },
+            {
+              "chunk_id": "remote_work:003",
+              "source": "remote_work.md",
+              "title": "Remote Work Guidelines",
+              "section": "Meetings",
+              "dense": 0.14929711818695068,
+              "bm25": 2.957733666670488,
+              "rrf": 0.03125,
+              "coverage": 0.2,
+              "rerank": 0.2540302229929135
+            },
+            {
+              "chunk_id": "stakeholder_comms:001",
+              "source": "stakeholder_comms.md",
+              "title": "Stakeholder Communication Playbook",
+              "section": "Incident updates",
+              "dense": 0.12086280435323715,
+              "bm25": 2.542078423262002,
+              "rrf": 0.03076923076923077,
+              "coverage": 0.2,
+              "rerank": 0.2392655417155408
+            }
+          ]
+        ],
+        "clause_details": [
+          {
+            "clause": "Can I roll over PTO to next year",
+            "candidate_count": 1,
+            "top_dense": 0.888691782951355,
+            "top_coverage": 1.0,
+            "top_rerank": 0.9666075348854065
+          }
+        ],
+        "latency_ms": 1.506541004346218,
+        "retrieval_ms": 0.8334999947692268,
+        "backend": "lsa",
+        "answer_mode": "extractive",
+        "workflow": [
+          "resolve",
+          "retrieve",
+          "grade",
+          "extractive"
+        ],
+        "resolved_question": "Can I roll over PTO to next year?",
+        "summaries": [],
+        "generation_status": "local"
+      }
+    },
+    {
+      "id": "C03",
+      "category": "direct",
+      "question": "Can I share VPN credentials?",
+      "sources": [
+        "it_vpn.md"
+      ],
+      "facts": [
+        "Do not share VPN credentials"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 1.0,
+      "ranked_documents": [
+        "it_vpn.md",
+        "it_passwords.md"
+      ],
+      "answer": "- Do not share VPN credentials or use an unapproved VPN service for company work. [it_vpn.md, line 9]",
+      "refused": false,
+      "reason": "supported_by_cited_excerpts",
+      "expected_refusal": false,
+      "correct": true,
+      "failure": "",
+      "fact_recall": 1.0,
+      "missing_facts": [],
+      "faithfulness_proxy": 1,
+      "citations": [
+        "it_vpn.md"
+      ],
+      "top_dense": 0.9606343507766724,
+      "top_bm25": 11.65947700901173,
+      "top_rerank": 0.9881903052330018,
+      "retrieval_ms": 0.7675840024603531,
+      "latency_ms": 1.3739999994868413,
+      "diagnostics": {
+        "question": "Can I share VPN credentials?",
+        "answer": "- Do not share VPN credentials or use an unapproved VPN service for company work. [it_vpn.md, line 9]",
+        "refused": false,
+        "reason": "supported_by_cited_excerpts",
+        "evidence": [
+          {
+            "chunk_id": "it_vpn:003",
+            "source": "it_vpn.md",
+            "title": "VPN and Remote Access",
+            "section": "Usage",
+            "line": 9,
+            "quote": "Do not share VPN credentials or use an unapproved VPN service for company work.",
+            "coverage": 1.0,
+            "score": 0.9952761220932007
+          }
+        ],
+        "retrieved": [
+          [
+            {
+              "chunk_id": "it_vpn:003",
+              "source": "it_vpn.md",
+              "title": "VPN and Remote Access",
+              "section": "Usage",
+              "dense": 0.9606343507766724,
+              "bm25": 11.65947700901173,
+              "rrf": 0.03278688524590164,
+              "coverage": 1.0,
+              "rerank": 0.9881903052330018
+            },
+            {
+              "chunk_id": "it_vpn:002",
+              "source": "it_vpn.md",
+              "title": "VPN and Remote Access",
+              "section": "VPN configuration",
+              "dense": 0.3366498351097107,
+              "bm25": 3.895179696083389,
+              "rrf": 0.03200204813108039,
+              "coverage": 0.3333333333333333,
+              "rerank": 0.3987502153330772
+            },
+            {
+              "chunk_id": "it_vpn:004",
+              "source": "it_vpn.md",
+              "title": "VPN and Remote Access",
+              "section": "Troubleshooting",
+              "dense": 0.3272723853588104,
+              "bm25": 3.895179696083389,
+              "rrf": 0.03149801587301587,
+              "coverage": 0.3333333333333333,
+              "rerank": 0.39439968202071035
+            },
+            {
+              "chunk_id": "it_vpn:001",
+              "source": "it_vpn.md",
+              "title": "VPN and Remote Access",
+              "section": "VPN configuration",
+              "dense": 0.3026786744594574,
+              "bm25": 4.157653990188607,
+              "rrf": 0.031754032258064516,
+              "coverage": 0.3333333333333333,
+              "rerank": 0.39230475264478054
+            },
+            {
+              "chunk_id": "it_passwords:001",
+              "source": "it_passwords.md",
+              "title": "Password and Authentication Policy",
+              "section": "Password requirements",
+              "dense": 0.21824941039085388,
+              "bm25": 3.229617766720684,
+              "rrf": 0.03076923076923077,
+              "coverage": 0.3333333333333333,
+              "rerank": 0.348053326294193
+            }
+          ]
+        ],
+        "clause_details": [
+          {
+            "clause": "Can I share VPN credentials",
+            "candidate_count": 1,
+            "top_dense": 0.9606343507766724,
+            "top_coverage": 1.0,
+            "top_rerank": 0.9881903052330018
+          }
+        ],
+        "latency_ms": 1.3739999994868413,
+        "retrieval_ms": 0.7675840024603531,
+        "backend": "lsa",
+        "answer_mode": "extractive",
+        "workflow": [
+          "resolve",
+          "retrieve",
+          "grade",
+          "extractive"
+        ],
+        "resolved_question": "Can I share VPN credentials?",
+        "summaries": [],
+        "generation_status": "local"
+      }
+    },
+    {
+      "id": "C04",
+      "category": "unanswerable",
+      "question": "What is the Databricks daily cost anomaly threshold for our European staging workspace?",
+      "sources": [],
+      "facts": [],
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "mrr_at_k": null,
+      "ndcg_at_k": null,
+      "ranked_documents": [
+        "cloud_costs.md",
+        "reference_databricks_billing.md",
+        "hr_pto.md"
+      ],
+      "answer": "I could not find this in our docs.",
+      "refused": true,
+      "reason": "insufficient_evidence_for_at_least_one_clause",
+      "expected_refusal": true,
+      "correct": true,
+      "failure": "",
+      "fact_recall": null,
+      "missing_facts": [],
+      "faithfulness_proxy": null,
+      "citations": [],
+      "top_dense": 0.9386323690414429,
+      "top_bm25": 17.934194369854684,
+      "top_rerank": 0.8101611392838614,
+      "retrieval_ms": 0.7399160022032447,
+      "latency_ms": 1.3413750057225116,
+      "diagnostics": {
+        "question": "What is the Databricks daily cost anomaly threshold for our European staging workspace?",
+        "answer": "I could not find this in our docs.",
+        "refused": true,
+        "reason": "insufficient_evidence_for_at_least_one_clause",
+        "evidence": [],
+        "retrieved": [
+          [
+            {
+              "chunk_id": "cloud_costs:001",
+              "source": "cloud_costs.md",
+              "title": "Cloud Cost Management",
+              "section": "Databricks daily cost anomaly",
+              "dense": 0.9386323690414429,
+              "bm25": 17.934194369854684,
+              "rrf": 0.03278688524590164,
+              "coverage": 0.5714285714285714,
+              "rerank": 0.8101611392838614
+            },
+            {
+              "chunk_id": "cloud_costs:002",
+              "source": "cloud_costs.md",
+              "title": "Cloud Cost Management",
+              "section": "Cost approvals",
+              "dense": 0.34375861287117004,
+              "bm25": 5.27108864045892,
+              "rrf": 0.03225806451612903,
+              "coverage": 0.14285714285714285,
+              "rerank": 0.3174400906129914
+            },
+            {
+              "chunk_id": "reference_databricks_billing:002",
+              "source": "reference_databricks_billing.md",
+              "title": "Databricks billing system tables reference",
+              "section": "Monitoring costs",
+              "dense": 0.1998576819896698,
+              "bm25": 3.9825934258757174,
+              "rrf": 0.03125,
+              "coverage": 0.14285714285714285,
+              "rerank": 0.256826069375955
+            },
+            {
+              "chunk_id": "reference_databricks_billing:001",
+              "source": "reference_databricks_billing.md",
+              "title": "Databricks billing system tables reference",
+              "section": "Usage records",
+              "dense": 0.1811075508594513,
+              "bm25": 3.807171289857415,
+              "rrf": 0.03076923076923077,
+              "coverage": 0.14285714285714285,
+              "rerank": 0.24777839711152075
+            },
+            {
+              "chunk_id": "hr_pto:002",
+              "source": "hr_pto.md",
+              "title": "Paid Time Off (PTO)",
+              "section": "Carryover",
+              "dense": 0.20261411368846893,
+              "bm25": 4.082362839786551,
+              "rrf": 0.031746031746031744,
+              "coverage": 0.0,
+              "rerank": 0.2031356551914775
+            }
+          ]
+        ],
+        "clause_details": [
+          {
+            "clause": "What is the Databricks daily cost anomaly threshold for our European staging workspace",
+            "candidate_count": 0,
+            "top_dense": 0.9386323690414429,
+            "top_coverage": 0.5714285714285714,
+            "top_rerank": 0.8101611392838614
+          }
+        ],
+        "latency_ms": 1.3413750057225116,
+        "retrieval_ms": 0.7399160022032447,
+        "backend": "lsa",
+        "answer_mode": "extractive",
+        "workflow": [
+          "resolve",
+          "retrieve",
+          "grade",
+          "refuse"
+        ],
+        "resolved_question": "What is the Databricks daily cost anomaly threshold for our European staging workspace?",
+        "summaries": [],
+        "generation_status": "local"
+      }
+    },
+    {
+      "id": "C05",
+      "category": "unanswerable",
+      "question": "What is the name of the pipeline owner for customer_events?",
+      "sources": [],
+      "facts": [],
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "mrr_at_k": null,
+      "ndcg_at_k": null,
+      "ranked_documents": [
+        "data_freshness.md",
+        "airflow_runbook.md",
+        "incident_management.md"
+      ],
+      "answer": "I could not find this in our docs.",
+      "refused": true,
+      "reason": "insufficient_evidence_for_at_least_one_clause",
+      "expected_refusal": true,
+      "correct": true,
+      "failure": "",
+      "fact_recall": null,
+      "missing_facts": [],
+      "faithfulness_proxy": null,
+      "citations": [],
+      "top_dense": 0.703075110912323,
+      "top_bm25": 6.848341370899927,
+      "top_rerank": 0.7509225332736968,
+      "retrieval_ms": 0.6676659977529198,
+      "latency_ms": 1.256291005120147,
+      "diagnostics": {
+        "question": "What is the name of the pipeline owner for customer_events?",
+        "answer": "I could not find this in our docs.",
+        "refused": true,
+        "reason": "insufficient_evidence_for_at_least_one_clause",
+        "evidence": [],
+        "retrieved": [
+          [
+            {
+              "chunk_id": "data_freshness:002",
+              "source": "data_freshness.md",
+              "title": "Data Freshness Policy",
+              "section": "Dashboard freshness SLA",
+              "dense": 0.703075110912323,
+              "bm25": 6.848341370899927,
+              "rrf": 0.03278688524590164,
+              "coverage": 0.6,
+              "rerank": 0.7509225332736968
+            },
+            {
+              "chunk_id": "airflow_runbook:002",
+              "source": "airflow_runbook.md",
+              "title": "Airflow Incident Runbook",
+              "section": "Retry safety",
+              "dense": 0.339342325925827,
+              "bm25": 3.6638422971789106,
+              "rrf": 0.03225806451612903,
+              "coverage": 0.4,
+              "rerank": 0.46718920064893804
+            },
+            {
+              "chunk_id": "incident_management:002",
+              "source": "incident_management.md",
+              "title": "Incident Management Policy",
+              "section": "Escalation",
+              "dense": 0.3345125615596771,
+              "bm25": 3.5426542456829617,
+              "rrf": 0.031746031746031744,
+              "coverage": 0.4,
+              "rerank": 0.460639377155298
+            },
+            {
+              "chunk_id": "data_freshness:001",
+              "source": "data_freshness.md",
+              "title": "Data Freshness Policy",
+              "section": "Dashboard freshness SLA",
+              "dense": 0.30142661929130554,
+              "bm25": 3.1800321124629862,
+              "rrf": 0.031009615384615385,
+              "coverage": 0.4,
+              "rerank": 0.4378774527994433
+            },
+            {
+              "chunk_id": "airflow_runbook:001",
+              "source": "airflow_runbook.md",
+              "title": "Airflow Incident Runbook",
+              "section": "DAG investigation",
+              "dense": 0.24874253571033478,
+              "bm25": 2.7731496007957612,
+              "rrf": 0.030303030303030304,
+              "coverage": 0.4,
+              "rerank": 0.4080344846486902
+            }
+          ]
+        ],
+        "clause_details": [
+          {
+            "clause": "What is the name of the pipeline owner for customer_events",
+            "candidate_count": 0,
+            "top_dense": 0.703075110912323,
+            "top_coverage": 0.6,
+            "top_rerank": 0.7509225332736968
+          }
+        ],
+        "latency_ms": 1.256291005120147,
+        "retrieval_ms": 0.6676659977529198,
+        "backend": "lsa",
+        "answer_mode": "extractive",
+        "workflow": [
+          "resolve",
+          "retrieve",
+          "grade",
+          "refuse"
+        ],
+        "resolved_question": "What is the name of the pipeline owner for customer_events?",
+        "summaries": [],
+        "generation_status": "local"
+      }
+    },
+    {
+      "id": "C06",
+      "category": "unanswerable",
+      "question": "What is the PTO carryover limit in 2030?",
+      "sources": [],
+      "facts": [],
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "mrr_at_k": null,
+      "ndcg_at_k": null,
+      "ranked_documents": [
+        "hr_pto.md",
+        "data_freshness.md",
+        "cloud_costs.md"
+      ],
+      "answer": "I could not find this in our docs.",
+      "refused": true,
+      "reason": "insufficient_evidence_for_at_least_one_clause",
+      "expected_refusal": true,
+      "correct": true,
+      "failure": "",
+      "fact_recall": null,
+      "missing_facts": [],
+      "faithfulness_proxy": null,
+      "citations": [],
+      "top_dense": 0.9445375800132751,
+      "top_bm25": 14.369506249135323,
+      "top_rerank": 0.8500279406706491,
+      "retrieval_ms": 0.7202499982668087,
+      "latency_ms": 1.4054589992156252,
+      "diagnostics": {
+        "question": "What is the PTO carryover limit in 2030?",
+        "answer": "I could not find this in our docs.",
+        "refused": true,
+        "reason": "insufficient_evidence_for_at_least_one_clause",
+        "evidence": [],
+        "retrieved": [
+          [
+            {
+              "chunk_id": "hr_pto:002",
+              "source": "hr_pto.md",
+              "title": "Paid Time Off (PTO)",
+              "section": "Carryover",
+              "dense": 0.9445375800132751,
+              "bm25": 14.369506249135323,
+              "rrf": 0.03278688524590164,
+              "coverage": 0.6666666666666666,
+              "rerank": 0.8500279406706491
+            },
+            {
+              "chunk_id": "hr_pto:003",
+              "source": "hr_pto.md",
+              "title": "Paid Time Off (PTO)",
+              "section": "Request procedure",
+              "dense": 0.40609073638916016,
+              "bm25": 4.91372631869002,
+              "rrf": 0.03200204813108039,
+              "coverage": 0.3333333333333333,
+              "rerank": 0.42115782623191017
+            },
+            {
+              "chunk_id": "hr_pto:001",
+              "source": "hr_pto.md",
+              "title": "Paid Time Off (PTO)",
+              "section": "Entitlement",
+              "dense": 0.384393572807312,
+              "bm25": 4.991415869142508,
+              "rrf": 0.03200204813108039,
+              "coverage": 0.3333333333333333,
+              "rerank": 0.41572998849965975
+            },
+            {
+              "chunk_id": "data_freshness:001",
+              "source": "data_freshness.md",
+              "title": "Data Freshness Policy",
+              "section": "Dashboard freshness SLA",
+              "dense": 0.16184039413928986,
+              "bm25": 2.6136043050766657,
+              "rrf": 0.03125,
+              "coverage": 0.0,
+              "rerank": 0.18024171095134248
+            },
+            {
+              "chunk_id": "cloud_costs:001",
+              "source": "cloud_costs.md",
+              "title": "Cloud Cost Management",
+              "section": "Databricks daily cost anomaly",
+              "dense": 1.695636875354012e-08,
+              "bm25": 0.0,
+              "rrf": 0.015384615384615385,
+              "coverage": 0.0,
+              "rerank": 0.04692308200998756
+            }
+          ]
+        ],
+        "clause_details": [
+          {
+            "clause": "What is the PTO carryover limit in 2030",
+            "candidate_count": 0,
+            "top_dense": 0.9445375800132751,
+            "top_coverage": 0.6666666666666666,
+            "top_rerank": 0.8500279406706491
+          }
+        ],
+        "latency_ms": 1.4054589992156252,
+        "retrieval_ms": 0.7202499982668087,
+        "backend": "lsa",
+        "answer_mode": "extractive",
+        "workflow": [
+          "resolve",
+          "retrieve",
+          "grade",
+          "refuse"
+        ],
+        "resolved_question": "What is the PTO carryover limit in 2030?",
+        "summaries": [],
+        "generation_status": "local"
+      }
+    },
+    {
+      "id": "C07",
+      "category": "unanswerable",
+      "question": "What is the approval process?",
+      "sources": [],
+      "facts": [],
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "mrr_at_k": null,
+      "ndcg_at_k": null,
+      "ranked_documents": [
+        "cloud_costs.md",
+        "data_access.md",
+        "expenses_general.md",
+        "remote_work.md",
+        "it_devices.md"
+      ],
+      "answer": "I could not find this in our docs.",
+      "refused": true,
+      "reason": "insufficient_evidence_for_at_least_one_clause",
+      "expected_refusal": true,
+      "correct": true,
+      "failure": "",
+      "fact_recall": null,
+      "missing_facts": [],
+      "faithfulness_proxy": null,
+      "citations": [],
+      "top_dense": 0.5884168744087219,
+      "top_bm25": 2.8964723117224094,
+      "top_rerank": 0.8765250623226166,
+      "retrieval_ms": 0.5820419974043034,
+      "latency_ms": 1.2501660021371208,
+      "diagnostics": {
+        "question": "What is the approval process?",
+        "answer": "I could not find this in our docs.",
+        "refused": true,
+        "reason": "insufficient_evidence_for_at_least_one_clause",
+        "evidence": [],
+        "retrieved": [
+          [
+            {
+              "chunk_id": "cloud_costs:002",
+              "source": "cloud_costs.md",
+              "title": "Cloud Cost Management",
+              "section": "Cost approvals",
+              "dense": 0.5884168744087219,
+              "bm25": 2.8964723117224094,
+              "rrf": 0.03278688524590164,
+              "coverage": 1.0,
+              "rerank": 0.8765250623226166
+            },
+            {
+              "chunk_id": "data_access:001",
+              "source": "data_access.md",
+              "title": "Production Data Access Policy",
+              "section": "Access approval",
+              "dense": 0.5003978610038757,
+              "bm25": 2.535518707714579,
+              "rrf": 0.03225806451612903,
+              "coverage": 1.0,
+              "rerank": 0.8235827848198525
+            },
+            {
+              "chunk_id": "expenses_general:002",
+              "source": "expenses_general.md",
+              "title": "Expense Reimbursement",
+              "section": "Approval and payment",
+              "dense": 0.36578330397605896,
+              "bm25": 2.1672320469896054,
+              "rrf": 0.03149801587301587,
+              "coverage": 1.0,
+              "rerank": 0.7554502551058251
+            },
+            {
+              "chunk_id": "remote_work:002",
+              "source": "remote_work.md",
+              "title": "Remote Work Guidelines",
+              "section": "Work locations",
+              "dense": 0.3669494688510895,
+              "bm25": 2.0663348504593797,
+              "rrf": 0.03149801587301587,
+              "coverage": 1.0,
+              "rerank": 0.7488332023734208
+            },
+            {
+              "chunk_id": "it_devices:001",
+              "source": "it_devices.md",
+              "title": "Device Compliance",
+              "section": "Registration",
+              "dense": 0.3262827396392822,
+              "bm25": 1.9578772698979805,
+              "rrf": 0.03076923076923077,
+              "coverage": 1.0,
+              "rerank": 0.7269214460196112
+            }
+          ]
+        ],
+        "clause_details": [
+          {
+            "clause": "What is the approval process",
+            "candidate_count": 0,
+            "top_dense": 0.5884168744087219,
+            "top_coverage": 1.0,
+            "top_rerank": 0.8765250623226166
+          }
+        ],
+        "latency_ms": 1.2501660021371208,
+        "retrieval_ms": 0.5820419974043034,
+        "backend": "lsa",
+        "answer_mode": "extractive",
+        "workflow": [
+          "resolve",
+          "retrieve",
+          "grade",
+          "refuse"
+        ],
+        "resolved_question": "What is the approval process?",
+        "summaries": [],
+        "generation_status": "local"
+      }
+    },
+    {
+      "id": "C08",
+      "category": "unanswerable",
+      "question": "Who should I notify?",
+      "sources": [],
+      "facts": [],
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "mrr_at_k": null,
+      "ndcg_at_k": null,
+      "ranked_documents": [
+        "incident_management.md",
+        "hr_parental_leave.md",
+        "stakeholder_comms.md",
+        "cloud_costs.md"
+      ],
+      "answer": "I could not find this in our docs.",
+      "refused": true,
+      "reason": "insufficient_evidence_for_at_least_one_clause",
+      "expected_refusal": true,
+      "correct": true,
+      "failure": "",
+      "fact_recall": null,
+      "missing_facts": [],
+      "faithfulness_proxy": null,
+      "citations": [],
+      "top_dense": 0.5116488933563232,
+      "top_bm25": 2.711116448173381,
+      "top_rerank": 0.853494668006897,
+      "retrieval_ms": 0.5535419986699708,
+      "latency_ms": 1.141582994023338,
+      "diagnostics": {
+        "question": "Who should I notify?",
+        "answer": "I could not find this in our docs.",
+        "refused": true,
+        "reason": "insufficient_evidence_for_at_least_one_clause",
+        "evidence": [],
+        "retrieved": [
+          [
+            {
+              "chunk_id": "incident_management:002",
+              "source": "incident_management.md",
+              "title": "Incident Management Policy",
+              "section": "Escalation",
+              "dense": 0.5116488933563232,
+              "bm25": 2.711116448173381,
+              "rrf": 0.03278688524590164,
+              "coverage": 1.0,
+              "rerank": 0.853494668006897
+            },
+            {
+              "chunk_id": "hr_parental_leave:002",
+              "source": "hr_parental_leave.md",
+              "title": "Parental Leave",
+              "section": "Notice",
+              "dense": 0.5078619718551636,
+              "bm25": 2.634959497134461,
+              "rrf": 0.03225806451612903,
+              "coverage": 1.0,
+              "rerank": 0.8451275636581391
+            },
+            {
+              "chunk_id": "stakeholder_comms:001",
+              "source": "stakeholder_comms.md",
+              "title": "Stakeholder Communication Playbook",
+              "section": "Incident updates",
+              "dense": 0.47982892394065857,
+              "bm25": 2.542078423262002,
+              "rrf": 0.031746031746031744,
+              "coverage": 1.0,
+              "rerank": 0.8283040803247138
+            },
+            {
+              "chunk_id": "cloud_costs:001",
+              "source": "cloud_costs.md",
+              "title": "Cloud Cost Management",
+              "section": "Databricks daily cost anomaly",
+              "dense": 0.3092389404773712,
+              "bm25": 1.7583282985334918,
+              "rrf": 0.03125,
+              "coverage": 1.0,
+              "rerank": 0.7177966701271318
+            },
+            {
+              "chunk_id": "stakeholder_comms:002",
+              "source": "stakeholder_comms.md",
+              "title": "Stakeholder Communication Playbook",
+              "section": "Incident updates",
+              "dense": 4.576165224534634e-08,
+              "bm25": 0.0,
+              "rrf": 0.015384615384615385,
+              "coverage": 0.0,
+              "rerank": 0.0469230906515726
+            }
+          ]
+        ],
+        "clause_details": [
+          {
+            "clause": "Who should I notify",
+            "candidate_count": 0,
+            "top_dense": 0.5116488933563232,
+            "top_coverage": 1.0,
+            "top_rerank": 0.853494668006897
+          }
+        ],
+        "latency_ms": 1.141582994023338,
+        "retrieval_ms": 0.5535419986699708,
+        "backend": "lsa",
+        "answer_mode": "extractive",
+        "workflow": [
+          "resolve",
+          "retrieve",
+          "grade",
+          "refuse"
+        ],
+        "resolved_question": "Who should I notify?",
+        "summaries": [],
+        "generation_status": "local"
+      }
+    },
+    {
+      "id": "C09",
+      "category": "unanswerable",
+      "question": "What is the stakeholder update cadence?",
+      "sources": [],
+      "facts": [],
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "mrr_at_k": null,
+      "ndcg_at_k": null,
+      "ranked_documents": [
+        "stakeholder_comms.md",
+        "expenses_general.md",
+        "data_freshness.md"
+      ],
+      "answer": "I could not find this in our docs.",
+      "refused": true,
+      "reason": "missing_severity",
+      "expected_refusal": true,
+      "correct": true,
+      "failure": "",
+      "fact_recall": null,
+      "missing_facts": [],
+      "faithfulness_proxy": null,
+      "citations": [],
+      "top_dense": 0.8891310691833496,
+      "top_bm25": 10.589433851265298,
+      "top_rerank": 0.9667393207550049,
+      "retrieval_ms": 1.0604999988572672,
+      "latency_ms": 1.684041999396868,
+      "diagnostics": {
+        "question": "What is the stakeholder update cadence?",
+        "answer": "I could not find this in our docs.",
+        "refused": true,
+        "reason": "missing_severity",
+        "evidence": [],
+        "retrieved": [
+          [
+            {
+              "chunk_id": "stakeholder_comms:002",
+              "source": "stakeholder_comms.md",
+              "title": "Stakeholder Communication Playbook",
+              "section": "Incident updates",
+              "dense": 0.8891310691833496,
+              "bm25": 10.589433851265298,
+              "rrf": 0.03278688524590164,
+              "coverage": 1.0,
+              "rerank": 0.9667393207550049
+            },
+            {
+              "chunk_id": "stakeholder_comms:001",
+              "source": "stakeholder_comms.md",
+              "title": "Stakeholder Communication Playbook",
+              "section": "Incident updates",
+              "dense": 0.71055006980896,
+              "bm25": 9.855052256508415,
+              "rrf": 0.03225806451612903,
+              "coverage": 1.0,
+              "rerank": 0.897682035424066
+            },
+            {
+              "chunk_id": "stakeholder_comms:003",
+              "source": "stakeholder_comms.md",
+              "title": "Stakeholder Communication Playbook",
+              "section": "Resolution notification",
+              "dense": 0.21428370475769043,
+              "bm25": 3.2111850181079853,
+              "rrf": 0.031746031746031744,
+              "coverage": 0.3333333333333333,
+              "rerank": 0.35509269332279547
+            },
+            {
+              "chunk_id": "expenses_general:001",
+              "source": "expenses_general.md",
+              "title": "Expense Reimbursement",
+              "section": "Submission deadline",
+              "dense": 0.14871041476726532,
+              "bm25": 2.3256945956921515,
+              "rrf": 0.03125,
+              "coverage": 0.3333333333333333,
+              "rerank": 0.31718377241097895
+            },
+            {
+              "chunk_id": "data_freshness:002",
+              "source": "data_freshness.md",
+              "title": "Data Freshness Policy",
+              "section": "Dashboard freshness SLA",
+              "dense": 0.13559405505657196,
+              "bm25": 2.1011923560806087,
+              "rrf": 0.03076923076923077,
+              "coverage": 0.3333333333333333,
+              "rerank": 0.3075424004534916
+            }
+          ]
+        ],
+        "clause_details": [
+          {
+            "clause": "What is the stakeholder update cadence",
+            "candidate_count": 2,
+            "top_dense": 0.8891310691833496,
+            "top_coverage": 1.0,
+            "top_rerank": 0.9667393207550049
+          }
+        ],
+        "latency_ms": 1.684041999396868,
+        "retrieval_ms": 1.0604999988572672,
+        "backend": "lsa",
+        "answer_mode": "extractive",
+        "workflow": [
+          "resolve",
+          "retrieve",
+          "grade",
+          "refuse"
+        ],
+        "resolved_question": "What is the stakeholder update cadence?",
+        "summaries": [],
+        "generation_status": "local"
+      }
+    },
+    {
+      "id": "C10",
+      "category": "direct",
+      "question": "How do I troubleshoot an Airflow task stuck in the queued state?",
+      "sources": [
+        "reference_airflow_troubleshooting.md"
+      ],
+      "facts": [
+        "scheduler logs",
+        "worker capacity"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 1.0,
+      "ranked_documents": [
+        "reference_airflow_troubleshooting.md",
+        "airflow_runbook.md",
+        "cloud_costs.md"
+      ],
+      "answer": "- To troubleshoot an Airflow task stuck in the queued state, inspect scheduler logs, confirm workers can accept tasks, and investigate executor dispatch and available worker capacity. [reference_airflow_troubleshooting.md, line 3]",
+      "refused": false,
+      "reason": "supported_by_cited_excerpts",
+      "expected_refusal": false,
+      "correct": true,
+      "failure": "",
+      "fact_recall": 1.0,
+      "missing_facts": [],
+      "faithfulness_proxy": 1,
+      "citations": [
+        "reference_airflow_troubleshooting.md"
+      ],
+      "top_dense": 0.9830583930015564,
+      "top_bm25": 21.938485666075632,
+      "top_rerank": 0.9949175179004669,
+      "retrieval_ms": 0.9289579975302331,
+      "latency_ms": 1.5294170007109642,
+      "diagnostics": {
+        "question": "How do I troubleshoot an Airflow task stuck in the queued state?",
+        "answer": "- To troubleshoot an Airflow task stuck in the queued state, inspect scheduler logs, confirm workers can accept tasks, and investigate executor dispatch and available worker capacity. [reference_airflow_troubleshooting.md, line 3]",
+        "refused": false,
+        "reason": "supported_by_cited_excerpts",
+        "evidence": [
+          {
+            "chunk_id": "reference_airflow_troubleshooting:001",
+            "source": "reference_airflow_troubleshooting.md",
+            "title": "Apache Airflow troubleshooting reference",
+            "section": "Queued tasks",
+            "line": 3,
+            "quote": "To troubleshoot an Airflow task stuck in the queued state, inspect scheduler logs, confirm workers can accept tasks, and investigate executor dispatch and available worker capacity.",
+            "coverage": 1.0,
+            "score": 0.9979670071601867
+          }
+        ],
+        "retrieved": [
+          [
+            {
+              "chunk_id": "reference_airflow_troubleshooting:001",
+              "source": "reference_airflow_troubleshooting.md",
+              "title": "Apache Airflow troubleshooting reference",
+              "section": "Queued tasks",
+              "dense": 0.9830583930015564,
+              "bm25": 21.938485666075632,
+              "rrf": 0.03278688524590164,
+              "coverage": 1.0,
+              "rerank": 0.9949175179004669
+            },
+            {
+              "chunk_id": "reference_airflow_troubleshooting:002",
+              "source": "reference_airflow_troubleshooting.md",
+              "title": "Apache Airflow troubleshooting reference",
+              "section": "Running tasks",
+              "dense": 0.29740771651268005,
+              "bm25": 6.904282127745695,
+              "rrf": 0.03225806451612903,
+              "coverage": 0.3333333333333333,
+              "rerank": 0.3838849392750552
+            },
+            {
+              "chunk_id": "airflow_runbook:002",
+              "source": "airflow_runbook.md",
+              "title": "Airflow Incident Runbook",
+              "section": "Retry safety",
+              "dense": 0.2607623338699341,
+              "bm25": 5.839646652424307,
+              "rrf": 0.031746031746031744,
+              "coverage": 0.3333333333333333,
+              "rerank": 0.36162398220673864
+            },
+            {
+              "chunk_id": "airflow_runbook:001",
+              "source": "airflow_runbook.md",
+              "title": "Airflow Incident Runbook",
+              "section": "DAG investigation",
+              "dense": 0.23439686000347137,
+              "bm25": 5.581290074928917,
+              "rrf": 0.03125,
+              "coverage": 0.3333333333333333,
+              "rerank": 0.3498461614446403
+            },
+            {
+              "chunk_id": "cloud_costs:001",
+              "source": "cloud_costs.md",
+              "title": "Cloud Cost Management",
+              "section": "Databricks daily cost anomaly",
+              "dense": 2.8024643938806548e-08,
+              "bm25": 0.0,
+              "rrf": 0.015384615384615385,
+              "coverage": 0.0,
+              "rerank": 0.04692308533047011
+            }
+          ]
+        ],
+        "clause_details": [
+          {
+            "clause": "How do I troubleshoot an Airflow task stuck in the queued state",
+            "candidate_count": 1,
+            "top_dense": 0.9830583930015564,
+            "top_coverage": 1.0,
+            "top_rerank": 0.9949175179004669
+          }
+        ],
+        "latency_ms": 1.5294170007109642,
+        "retrieval_ms": 0.9289579975302331,
+        "backend": "lsa",
+        "answer_mode": "extractive",
+        "workflow": [
+          "resolve",
+          "retrieve",
+          "grade",
+          "extractive"
+        ],
+        "resolved_question": "How do I troubleshoot an Airflow task stuck in the queued state?",
+        "summaries": [],
+        "generation_status": "local"
+      }
+    },
+    {
+      "id": "C11",
+      "category": "direct",
+      "question": "What is the Databricks billable usage system table?",
+      "sources": [
+        "reference_databricks_billing.md"
+      ],
+      "facts": [
+        "system.billing.usage"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 1.0,
+      "ranked_documents": [
+        "reference_databricks_billing.md",
+        "cloud_costs.md",
+        "onboarding.md",
+        "it_vpn.md"
+      ],
+      "answer": "- The Databricks billable usage system table is system.billing.usage. Authorized users can query it to investigate account usage across workspaces. [reference_databricks_billing.md, line 3]",
+      "refused": false,
+      "reason": "supported_by_cited_excerpts",
+      "expected_refusal": false,
+      "correct": true,
+      "failure": "",
+      "fact_recall": 1.0,
+      "missing_facts": [],
+      "faithfulness_proxy": 1,
+      "citations": [
+        "reference_databricks_billing.md"
+      ],
+      "top_dense": 0.9307101964950562,
+      "top_bm25": 17.088029883460205,
+      "top_rerank": 0.9792130589485168,
+      "retrieval_ms": 0.9094579945667647,
+      "latency_ms": 1.495415999670513,
+      "diagnostics": {
+        "question": "What is the Databricks billable usage system table?",
+        "answer": "- The Databricks billable usage system table is system.billing.usage. Authorized users can query it to investigate account usage across workspaces. [reference_databricks_billing.md, line 3]",
+        "refused": false,
+        "reason": "supported_by_cited_excerpts",
+        "evidence": [
+          {
+            "chunk_id": "reference_databricks_billing:001",
+            "source": "reference_databricks_billing.md",
+            "title": "Databricks billing system tables reference",
+            "section": "Usage records",
+            "line": 3,
+            "quote": "The Databricks billable usage system table is system.billing.usage. Authorized users can query it to investigate account usage across workspaces.",
+            "coverage": 1.0,
+            "score": 0.9916852235794067
+          }
+        ],
+        "retrieved": [
+          [
+            {
+              "chunk_id": "reference_databricks_billing:001",
+              "source": "reference_databricks_billing.md",
+              "title": "Databricks billing system tables reference",
+              "section": "Usage records",
+              "dense": 0.9307101964950562,
+              "bm25": 17.088029883460205,
+              "rrf": 0.03278688524590164,
+              "coverage": 1.0,
+              "rerank": 0.9792130589485168
+            },
+            {
+              "chunk_id": "reference_databricks_billing:002",
+              "source": "reference_databricks_billing.md",
+              "title": "Databricks billing system tables reference",
+              "section": "Monitoring costs",
+              "dense": 0.6740314960479736,
+              "bm25": 11.723825531491741,
+              "rrf": 0.03225806451612903,
+              "coverage": 0.6,
+              "rerank": 0.6778133647473517
+            },
+            {
+              "chunk_id": "cloud_costs:001",
+              "source": "cloud_costs.md",
+              "title": "Cloud Cost Management",
+              "section": "Databricks daily cost anomaly",
+              "dense": 0.24383141100406647,
+              "bm25": 4.757280445741799,
+              "rrf": 0.031746031746031744,
+              "coverage": 0.4,
+              "rerank": 0.38565450325201267
+            },
+            {
+              "chunk_id": "onboarding:004",
+              "source": "onboarding.md",
+              "title": "Employee Onboarding Manual",
+              "section": "IT support",
+              "dense": 0.15480421483516693,
+              "bm25": 2.634959497134461,
+              "rrf": 0.031009615384615385,
+              "coverage": 0.2,
+              "rerank": 0.25186041919584873
+            },
+            {
+              "chunk_id": "it_vpn:003",
+              "source": "it_vpn.md",
+              "title": "VPN and Remote Access",
+              "section": "Usage",
+              "dense": 0.1440548151731491,
+              "bm25": 2.634959497134461,
+              "rrf": 0.031009615384615385,
+              "coverage": 0.2,
+              "rerank": 0.24863559929724338
+            }
+          ]
+        ],
+        "clause_details": [
+          {
+            "clause": "What is the Databricks billable usage system table",
+            "candidate_count": 1,
+            "top_dense": 0.9307101964950562,
+            "top_coverage": 1.0,
+            "top_rerank": 0.9792130589485168
+          }
+        ],
+        "latency_ms": 1.495415999670513,
+        "retrieval_ms": 0.9094579945667647,
+        "backend": "lsa",
+        "answer_mode": "extractive",
+        "workflow": [
+          "resolve",
+          "retrieve",
+          "grade",
+          "extractive"
+        ],
+        "resolved_question": "What is the Databricks billable usage system table?",
+        "summaries": [],
+        "generation_status": "local"
+      }
+    }
+  ]
+}
